@@ -142,6 +142,7 @@ const completedCount = tasks.filter(task => task.completed === true).length;
         </div>
       )}
 
+
       {loading && (
         <div className="loading-indicator">
           <p>Loading...</p>
@@ -155,6 +156,7 @@ const completedCount = tasks.filter(task => task.completed === true).length;
         />
       )}
 
+
       {editingTask && (
         <TaskForm 
           task={editingTask}
@@ -167,7 +169,7 @@ const completedCount = tasks.filter(task => task.completed === true).length;
         tasks={sortedTasks}
         onEdit={(task) => setEditingTask(task)}
         onDelete={deleteTask}
-        onToggle={toggleTaskStatus}
+        onToggleStatus={toggleTaskStatus}
       />
     </div>
   );

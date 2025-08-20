@@ -23,6 +23,37 @@ let tasks = [
     completed: false,
     createdAt: new Date(),
     priority: "high"
+  },  {
+    id: 3,
+    title: "Eat Dinner",
+    description: "Go and cook yourself",
+    completed: false,
+    createdAt: new Date(),
+    priority: "high"
+  },
+  {
+    id: 4,
+    title: "Eat Lunch",
+    description: "Eat burger",
+    completed: false,
+    createdAt: new Date(),
+    priority: "high"
+  },
+    {
+    id: 5,
+    title: "Eat Dinner",
+    description: "Go and cook yourself",
+    completed: false,
+    createdAt: new Date(),
+    priority: "high"
+  },
+  {
+    id: 6,
+    title: "Eat Lunch",
+    description: "Eat burger",
+    completed: false,
+    createdAt: new Date(),
+    priority: "high"
   },
 ];
 
@@ -59,6 +90,7 @@ app.post("/api/tasks", (req, res) => {
   };
 
   tasks.push(newTask);
+  res.status(201).json(newTask);
 });
 
 app.put("/api/tasks/:id", (req, res) => {
@@ -80,7 +112,7 @@ app.put("/api/tasks/:id", (req, res) => {
   task.description = description !== undefined ? description : task.description;
   task.priority = priority || task.priority;
 
-  res.json(task);
+  res.status(200).json(task);
 });
 
 app.patch("/api/tasks/:id/toggle", (req, res) => {
@@ -102,7 +134,10 @@ app.delete("/api/tasks/:id", (req, res) => {
   if (taskIndex === -1) {
     return res.status(400).json({ message: "Task not found" });
   }
-  res.json({ message: "Task removed successfully"});
+  
+  // Actually remove the task from the array
+  tasks.splice(taskIndex, 1);
+  res.status(200).json({ message: "Task removed successfully" });
 });
 
 app.use((err, req, res, next) => {
