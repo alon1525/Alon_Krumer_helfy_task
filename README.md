@@ -33,3 +33,17 @@ Deletes a task by ID.
 
 PATCH /api/tasks/:id/toggle
 Toggles task completion status.
+
+Design Desicions made:
+
+Simple Navigation: Used arrow buttons and dots instead of complex swipe gestures for better reliability
+
+Time Spent:
+
+Backend API: 40 minutes
+
+Frontend Core Features: 100 minutes
+
+Styling & Polish: 50 minutes
+
+Testing & Debugging: 30 minutes
