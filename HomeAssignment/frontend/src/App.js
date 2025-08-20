@@ -4,7 +4,7 @@ import './App.css';
 
 import AppHeader from './components/AppHeader';
 import ProgressBar from './components/ProgressBar';
-import TaskControls from './components/TaskControls';
+import TaskFilter from './components/TaskFilter';
 import TaskForm from './components/TaskForm';
 import TaskList from './components/TaskList';
 
@@ -128,12 +128,12 @@ const completedCount = tasks.filter(task => task.completed === true).length;
     <div className="App">
       <AppHeader onAddTask={() => setShowAddForm(true)} />
       <ProgressBar completedCount={completedCount} totalCount={tasks.length} />
-      <TaskControls 
-        filter={filter} 
-        setFilter={setFilter} 
-        sortBy={sortBy} 
-        setSortBy={setSortBy} 
-      />
+              <TaskFilter
+          filter={filter}
+          setFilter={setFilter}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+        />
 
       {error && (
         <div className="error-message">

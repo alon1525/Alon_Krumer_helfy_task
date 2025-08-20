@@ -1,6 +1,6 @@
 import React from "react";
 
-const TaskCard = ({ task, onEdit, onDelete, onToggleStatus }) => {
+const TaskItem = ({ task, onEdit, onDelete, onToggleStatus }) => {
   return (
     <div className={`task-card ${task.completed ? "completed" : ""}`}>
       <div className="task-header">
@@ -55,4 +55,4 @@ const TaskCard = ({ task, onEdit, onDelete, onToggleStatus }) => {
   );
 };
 
-export default TaskCard;
+export default TaskItem;

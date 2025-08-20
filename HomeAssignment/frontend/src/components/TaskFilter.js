@@ -1,6 +1,6 @@
 import React from 'react';
 
-const TaskControls = ({ filter, setFilter, sortBy, setSortBy }) => {
+const TaskFilter = ({ filter, setFilter, sortBy, setSortBy }) => {
   return (
     <div className="controls-section">
       <div className="filter-controls">
@@ -24,4 +24,4 @@ const TaskControls = ({ filter, setFilter, sortBy, setSortBy }) => {
   );
 };
 
-export default TaskControls;
+export default TaskFilter;

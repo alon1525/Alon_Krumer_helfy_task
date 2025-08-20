@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import TaskCard from './TaskCard';
+import TaskItem from './TaskItem';
 
 const TaskList = ({ tasks, onEdit, onDelete, onToggleStatus }) => {
   const scrollAreaRef = useRef(null);
@@ -21,15 +21,19 @@ const TaskList = ({ tasks, onEdit, onDelete, onToggleStatus }) => {
   };
 
   const showNextTask = () => {
-    if (activeTask < tasks.length - 1) {
-      scrollToTask(activeTask + 3);
+    let nextIndex = activeTask + 2;
+    if (nextIndex >= tasks.length) {
+      nextIndex = 0; // loop back to first task
     }
+    scrollToTask(nextIndex);
   };
 
   const showPreviousTask = () => {
-    if (activeTask > 0) {
-      scrollToTask(activeTask - 3);
+    let prevIndex = activeTask - 2;
+    if (prevIndex < 0) {
+      prevIndex = Math.max(0, tasks.length - 2); // loop to last group
     }
+    scrollToTask(prevIndex);
   };
 
   if (tasks.length === 0) {
@@ -48,14 +52,12 @@ const TaskList = ({ tasks, onEdit, onDelete, onToggleStatus }) => {
             <button 
               className="carousel-nav prev-btn" 
               onClick={showPreviousTask}
-              disabled={activeTask === 0}
             >
               ‹
             </button>
             <button 
               className="carousel-nav next-btn" 
               onClick={showNextTask}
-              disabled={activeTask === tasks.length - 1}
             >
               ›
             </button>
@@ -66,7 +68,7 @@ const TaskList = ({ tasks, onEdit, onDelete, onToggleStatus }) => {
           <div className="carousel-scroll" ref={scrollAreaRef}>
             {tasks.map((task, i) => (
               <div key={task.id} className="carousel-item">
-                <TaskCard
+                <TaskItem
                   task={task}
                   onEdit={() => onEdit(task)}
                   onDelete={() => onDelete(task.id)}
